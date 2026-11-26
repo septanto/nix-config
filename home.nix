@@ -73,7 +73,7 @@
     clang-tools
     fzf
     go_latest
-    herdr
+    herdr-desktop
     herdr-core
     jq
     lldb

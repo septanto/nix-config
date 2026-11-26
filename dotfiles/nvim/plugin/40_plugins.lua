@@ -180,6 +180,6 @@ require('dap-view').setup({})
 add({
   'https://github.com/folke/tokyonight.nvim',
   'https://github.com/EdenEast/nightfox.nvim',
-  'https://github.com/ellisonleao/gruvbox.nvim'
+  'https://github.com/shatur/neovim-ayu'
 })
-vim.cmd('colorscheme gruvbox')
+vim.cmd('colorscheme ayu-dark')
