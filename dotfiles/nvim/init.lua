@@ -1,3 +1,8 @@
+-- Disable Netrw's file browser. It must be done early to not interfere with
+-- 'nvim-tree' (see 'plugin/40_plugins.lua'). See `:h netrw-noload`.
+vim.g.loaded_netrw = 1
+vim.g.loaded_netrwPlugin = 1
+
 -- Define config table to be able to pass data between scripts
 -- It is a global variable which can be use both as `_G.Config` and `Config`
 _G.Config = {}

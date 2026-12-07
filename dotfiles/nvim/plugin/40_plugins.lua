@@ -64,6 +64,7 @@ now_if_args(function()
     'go',
     'gomod',
     'gosum',
+    'rust',
   }
   local isnt_installed = function(lang)
     return #vim.api.nvim_get_runtime_file('parser/' .. lang .. '.*', false) == 0
@@ -78,7 +79,11 @@ now_if_args(function()
       table.insert(filetypes, ft)
     end
   end
-  local ts_start = function(ev) vim.treesitter.start(ev.buf) end
+  local ts_start = function(ev)
+    -- Parser might still be installing on the very first file for a language.
+    -- Skip highlighting then (it will start on the next file/Neovim start).
+    pcall(vim.treesitter.start, ev.buf)
+  end
   Config.new_autocmd('FileType', filetypes, ts_start, 'Start tree-sitter')
 end)
 
@@ -110,9 +115,11 @@ now_if_args(function()
   vim.lsp.enable({
     -- For example, if `lua-language-server` is installed, use `'lua_ls'` entry
     'lua_ls',
-  'clangd',
+    'clangd',
     'nixd',
-    'tsc'
+    'tsc',
+    -- Requires `rust-analyzer` executable to be present in `$PATH`
+    'rust_analyzer',
   })
 end)
 
@@ -153,6 +160,30 @@ end)
 -- See `:h MiniSnippets.gen_loader.from_lang()`.
 later(function() add({ 'https://github.com/rafamadriz/friendly-snippets' }) end)
 
+-- File explorer =============================================================
+
+-- 'nvim-tree.lua' is a traditional file explorer: it shows the file system as
+-- a tree inside a side window and allows manipulating it with single keys.
+-- Netrw is disabled in 'init.lua' as advised by 'nvim-tree'.
+-- Icons are provided by 'mini.icons'.
+later(function()
+  add({ 'https://github.com/nvim-tree/nvim-tree.lua' })
+
+  require('nvim-tree').setup({
+    -- Netrw is already disabled in 'init.lua', so no need to also hijack its
+    -- windows (it uses an event not present in this Neovim version)
+    hijack_netrw = false,
+    -- Let 'mini.files' keep opening on `nvim <dir>` (see 'plugin/30_mini.lua')
+    hijack_directories = { enable = false },
+    -- Update the tree to show the currently focused file
+    update_focused_file = { enable = true, update_root = false },
+    -- Change the tree root when the current working directory changes
+    sync_root_with_cwd = true,
+    view = { width = 35 },
+    renderer = { group_empty = true, highlight_git = true },
+  })
+end)
+
 -- Render Markdown
 add({
   'https://github.com/MeanderingProgrammer/render-markdown.nvim',
@@ -182,4 +213,4 @@ add({
   'https://github.com/EdenEast/nightfox.nvim',
   'https://github.com/shatur/neovim-ayu'
 })
-vim.cmd('colorscheme ayu-dark')
+vim.cmd('colorscheme ayu-mirage')
