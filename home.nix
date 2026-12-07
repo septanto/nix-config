@@ -72,6 +72,7 @@
     clang
     clang-tools
     fzf
+    gh
     go_latest
     herdr-desktop
     herdr-core
