@@ -6,7 +6,7 @@
 
   # This value determines the Home Manager release compatible with
   # your config. Do not change unless you know what you're doing.
-  home.stateVersion = "26.05";
+  home.stateVersion = "26.11";
 
   # Let Home Manager manage itself
   programs.home-manager.enable = true;

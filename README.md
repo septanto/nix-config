@@ -2,7 +2,7 @@
 
 My personal NixOS configuration, managed as a single flake with Home Manager.
 It provisions a Wayland desktop built around [niri](https://github.com/YaLTeR/niri),
-with kitty, Neovim, noctalia, and zsh, plus a small set of CLI tools.
+with kitty, Neovim, noctalia, Herdr, and zsh, plus a small set of CLI tools.
 
 ## Overview
 
@@ -13,6 +13,7 @@ with kitty, Neovim, noctalia, and zsh, plus a small set of CLI tools.
 - **nixpkgs** — `nixos-unstable`
 - **home-manager** — `master`, following the same nixpkgs
 - **Formatter** — `nixfmt-tree`
+- **State version** — `26.11` (system and Home Manager)
 
 ## Layout
 
@@ -27,7 +28,7 @@ with kitty, Neovim, noctalia, and zsh, plus a small set of CLI tools.
     ├── kitty/kitty.conf          # Terminal
     ├── niri/config.kdl           # Wayland compositor
     ├── noctalia/config.toml      # Desktop shell / bar
-    ├── nvim/                     # Neovim (init.lua, plugins, LSP, colorscheme)
+    ├── nvim/                     # Neovim (init.lua, mini.nvim, tree-sitter, LSP, colorschemes)
     └── pi/keybindings.json       # pi coding agent keybindings
 ```
 
@@ -39,18 +40,22 @@ updates the live config.
 
 **System**
 - systemd-boot (EFI), latest kernel
-- niri + noctalia greeter, power-profiles-daemon, upower
+- niri + noctalia shell/bar + noctalia greeter, power-profiles-daemon, upower
+- Battery charge capped at 85% (systemd service for Lenovo `BAT0`)
 - NetworkManager, Tailscale, OpenSSH (firewall allows SSH + `tailscale0`)
 - Bluetooth, PipeWire, CUPS, fprintd (login stays password-only)
 - No suspend on lid close
 - Iosevka Nerd Font, Noto fonts, automatic weekly `nix-collect-garbage`
+- KDE Kate and Okular for the user
 
 **Home**
 - zsh (autosuggestions, syntax highlighting, powerlevel10k) + direnv/nix-direnv
 - Firefox Developer Edition, git (SSH-signed commits), Neovim
+- Herdr desktop app + `herdr-core` (terminals and coding agents that keep running)
 - bibata cursors, candy-icons, GTK theme settings
-- Assorted tools: `btop`, `fzf`, `ripgrep`, `yazi`, `jq`, `nodejs`, `go`,
-  `clang`/`lldb`, `nixd`, `opencode`, `pi-coding-agent`, `visidata`, …
+- Assorted tools: `btop`, `fzf`, `ripgrep`, `yazi`, `jq`, `gh`, `nodejs`,
+  `go`, `clang`/`clang-tools`/`lldb`, `nixd`, `opencode`, `pi-coding-agent`,
+  `visidata`, `qimgv`, `sqlit-tui`, `tree-sitter`, `nautilus`, …
 
 ## Usage
 

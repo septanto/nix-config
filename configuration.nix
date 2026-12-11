@@ -119,6 +119,24 @@
   services.power-profiles-daemon.enable = true;
   services.upower.enable = true;
 
+  # TLP can't be used here: it conflicts with power-profiles-daemon.
+  systemd.services.battery-charge-limit = {
+    description = "Limit battery charge to 85%";
+    wantedBy = [ "multi-user.target" ];
+    serviceConfig = {
+      Type = "oneshot";
+      RemainAfterExit = true;
+    };
+    script = ''
+      bat=/sys/class/power_supply/BAT0
+      if [ -w "$bat/charge_control_end_threshold" ]; then
+        # start must be written first: it has to stay below the new end value
+        echo 80 > "$bat/charge_control_start_threshold"
+        echo 85 > "$bat/charge_control_end_threshold"
+      fi
+    '';
+  };
+
   # Define a user account. Don't forget to set a password with ‘passwd’.
   users.users."septanto" = {
     description = "Septanto";
@@ -208,6 +226,6 @@
   # this value at the release version of the first install of this system.
   # Before changing this value read the documentation for this option
   # (e.g. man configuration.nix or on https://nixos.org/nixos/options.html).
-  system.stateVersion = "26.05"; # Did you read the comment?
+  system.stateVersion = "26.11"; # Did you read the comment?
 
 }
