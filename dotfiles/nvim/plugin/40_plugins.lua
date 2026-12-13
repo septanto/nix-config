@@ -182,30 +182,37 @@ later(function()
     view = { width = 35 },
     renderer = { group_empty = true, highlight_git = true },
   })
+  -- Render Markdown
+  add({
+    'https://github.com/MeanderingProgrammer/render-markdown.nvim',
+  })
+
+  -- Neogit and Diffview
+  add({
+    'https://github.com/dlyongemallo/diffview-plus.nvim',
+    'https://github.com/neogitorg/neogit'
+  })
+
+  require('neogit').setup({
+    graph_style = 'kitty'
+  })
+
+  -- Debugging
+  add({
+    'https://codeberg.org/mfussenegger/nvim-dap',
+    'https://github.com/igorlfs/nvim-dap-view'
+  })
+
+  local dap = require('dap')
+  require('dap-view').setup({})
+
+-- Outline
+  add({
+    'https://github.com/hedyhli/outline.nvim'
+  })
+  require("outline").setup({})
+
 end)
-
--- Render Markdown
-add({
-  'https://github.com/MeanderingProgrammer/render-markdown.nvim',
-})
-
--- Neogit and Diffview
-add({
-  'https://github.com/dlyongemallo/diffview-plus.nvim',
-  'https://github.com/neogitorg/neogit'
-})
-require('neogit').setup({
-  graph_style = 'kitty'
-})
-
--- Debugging
-add({
-  'https://codeberg.org/mfussenegger/nvim-dap',
-  'https://github.com/igorlfs/nvim-dap-view'
-})
-
-local dap = require('dap')
-require('dap-view').setup({})
 
 -- Extra Colorschemes
 add({

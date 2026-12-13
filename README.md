@@ -2,7 +2,9 @@
 
 My personal NixOS configuration, managed as a single flake with Home Manager.
 It provisions a Wayland desktop built around [niri](https://github.com/YaLTeR/niri),
-with kitty, Neovim, noctalia, Herdr, and zsh, plus a small set of CLI tools.
+with kitty, Neovim, noctalia, Herdr, and zsh.
+
+Agent harness includes Pi, Opencode, & Antigravity-cli.
 
 ## Overview
 
@@ -32,27 +34,23 @@ with kitty, Neovim, noctalia, Herdr, and zsh, plus a small set of CLI tools.
     └── pi/keybindings.json       # pi coding agent keybindings
 ```
 
-Dotfiles are symlinked declaratively from `home.nix` via `xdg.configFile`
-(and `home.file` for pi), so editing a file in `dotfiles/` and rebuilding
-updates the live config.
-
 ## What's included
 
 **System**
-- systemd-boot (EFI), latest kernel
+- systemd-boot (EFI)
 - niri + noctalia shell/bar + noctalia greeter, power-profiles-daemon, upower
-- Battery charge capped at 85% (systemd service for Lenovo `BAT0`)
+- Battery charge capped at 85%
 - NetworkManager, Tailscale, OpenSSH (firewall allows SSH + `tailscale0`)
 - Bluetooth, PipeWire, CUPS, fprintd (login stays password-only)
-- No suspend on lid close
 - Iosevka Nerd Font, Noto fonts, automatic weekly `nix-collect-garbage`
-- KDE Kate and Okular for the user
+- KDE Kate and Okular
 
 **Home**
 - zsh (autosuggestions, syntax highlighting, powerlevel10k) + direnv/nix-direnv
-- Firefox Developer Edition, git (SSH-signed commits), Neovim
-- Herdr desktop app + `herdr-core` (terminals and coding agents that keep running)
-- bibata cursors, candy-icons, GTK theme settings
+- Firefox Developer Edition, git (SSH-signed commits)
+- Neovim, built around mini.nvim
+- Herdr desktop app + `herdr-core`
+- bibata cursors, candy-icons
 - Assorted tools: `btop`, `fzf`, `ripgrep`, `yazi`, `jq`, `gh`, `nodejs`,
   `go`, `clang`/`clang-tools`/`lldb`, `nixd`, `opencode`, `pi-coding-agent`,
   `visidata`, `qimgv`, `sqlit-tui`, `tree-sitter`, `nautilus`, …
