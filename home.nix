@@ -1,4 +1,4 @@
-{ config, pkgs, ... }:
+{  pkgs, ... }:
 
 {
   home.username = "septanto";
@@ -66,6 +66,7 @@
   };
 
   home.packages = with pkgs; [
+    antigravity-cli
     bibata-cursors
     btop
     candy-icons
@@ -90,6 +91,7 @@
     sqlit-tui
     tailscale
     tree-sitter
+    wl-clipboard
     visidata
     yazi
   ];

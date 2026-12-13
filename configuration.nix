@@ -2,7 +2,7 @@
 # your system.  Help is available in the configuration.nix(5) man page
 # and in the NixOS manual (accessible by running ‘nixos-help’).
 
-{ config, pkgs, ... }:
+{ config, pkgs, lib, ... }:
 
 {
   imports = [
@@ -200,6 +200,11 @@
     dates = "weekly";
     options = "--delete-older-than 14d";
   };
+
+  # allow some unfree
+  nixpkgs.config.allowUnfreePredicate = pkg: builtins.elem (lib.getName pkg) [
+    "antigravity-cli"
+  ];
 
   # Some programs need SUID wrappers, can be configured further or are
   # started in user sessions.
