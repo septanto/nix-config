@@ -1,4 +1,4 @@
-{  pkgs, ... }:
+{ pkgs, inputs, ... }:
 
 {
   home.username = "septanto";
@@ -6,7 +6,7 @@
 
   # This value determines the Home Manager release compatible with
   # your config. Do not change unless you know what you're doing.
-  home.stateVersion = "26.11";
+  home.stateVersion = "27.05";
 
   # Let Home Manager manage itself
   programs.home-manager.enable = true;
@@ -66,7 +66,7 @@
   };
 
   home.packages = with pkgs; [
-    antigravity-cli
+    inputs.llm-agents.packages.${pkgs.stdenv.hostPlatform.system}.antigravity-cli
     bibata-cursors
     btop
     candy-icons
