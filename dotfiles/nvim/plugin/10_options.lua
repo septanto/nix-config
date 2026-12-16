@@ -121,6 +121,40 @@ local diagnostic_opts = {
   update_in_insert = false,
 }
 
+-- LSP attach ============================================================================
+vim.api.nvim_create_autocmd("LspAttach", {
+  callback = function(ev)
+    local client = vim.lsp.get_client_by_id(ev.data.client_id)
+    if not client then
+      return
+    end
+
+    if client:supports_method('textDocument/documentHighlight') then
+      local group = vim.api.nvim_create_augroup('lsp_document_highlight_' .. ev.buf, { clear = true })
+      vim.api.nvim_create_autocmd({ 'CursorHold', 'CursorHoldI' }, {
+        group = group,
+        buffer = ev.buf,
+        callback = vim.lsp.buf.document_highlight,
+      })
+      vim.api.nvim_create_autocmd({ 'CursorMoved', 'CursorMovedI' }, {
+        group = group,
+        buffer = ev.buf,
+        callback = vim.lsp.buf.clear_references,
+      })
+      vim.api.nvim_create_autocmd('LspDetach', {
+        group = group,
+        buffer = ev.buf,
+        callback = function() pcall(vim.api.nvim_del_augroup_by_id, group) end,
+      })
+    end
+
+    -- Disable semantic tokens FOR THIS CLIENT
+    client.server_capabilities.semanticTokensProvider = nil
+  end,
+})
+--
+
+
 -- Use `later()` to avoid sourcing `vim.diagnostic` on startup
 Config.later(function() vim.diagnostic.config(diagnostic_opts) end)
 -- stylua: ignore end
