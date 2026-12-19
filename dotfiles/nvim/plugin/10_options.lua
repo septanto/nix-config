@@ -49,6 +49,7 @@ vim.o.splitbelow     = true       -- Horizontal splits will be below
 vim.o.splitkeep      = 'screen'   -- Reduce scroll during window split
 vim.o.splitright     = true       -- Vertical splits will be to the right
 vim.o.title          = true       -- Set terminal window title
+vim.o.titlestring    = '%t - Nvim'-- Short terminal title (filename only)
 vim.o.updatetime     = 250        -- Faster CursorHold (e.g. LSP documentHighlight)
 vim.o.winborder      = 'single'   -- Use border in floating windows
 vim.o.wrap           = false      -- Don't visually wrap lines (toggle with \w)
