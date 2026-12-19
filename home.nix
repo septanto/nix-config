@@ -56,6 +56,20 @@
 
     initContent = ''
       [[ ! -f ~/.p10k.zsh ]] || source ~/.p10k.zsh
+
+      # Update terminal title via OSC 2 when kitty shell integration is not active
+      # (e.g., inside herdr-app or nested shells).
+      if [[ -t 1 && -z "''${precmd_functions[(r)_ksi_deferred_init]-}" && -z "''${precmd_functions[(r)_ksi_precmd]-}" ]]; then
+        autoload -Uz add-zsh-hook
+        _set_title_precmd() {
+          print -rn -- $'\e]2;'"''${(%):-%(4~|…/%3~|%~)}"$'\a'
+        }
+        _set_title_preexec() {
+          print -rn -- $'\e]2;'"''${(V)1}"$'\a'
+        }
+        add-zsh-hook precmd _set_title_precmd
+        add-zsh-hook preexec _set_title_preexec
+      fi
     '';
   };
 
