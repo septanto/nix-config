@@ -101,6 +101,7 @@
     opencode
     pi-coding-agent
     qimgv
+    (callPackage ./pkgs/quiet-md.nix { })
     ripgrep
     sqlit-tui
     tailscale
@@ -109,6 +110,20 @@
     visidata
     yazi
   ];
+
+  xdg.mimeApps = {
+    enable = true;
+    defaultApplications = {
+      "application/pdf" = [ "okularApplication_pdf.desktop" ];
+      "text/markdown" = [ "com.s1dashu.quietmd.desktop" ];
+      "text/x-markdown" = [ "com.s1dashu.quietmd.desktop" ];
+      "x-scheme-handler/quietmd" = [ "com.s1dashu.quietmd.desktop" ];
+    };
+    associations.added = {
+      "application/pdf" = [ "firefox-devedition.desktop" ];
+    };
+  };
+  xdg.configFile."mimeapps.list".force = true;
 
   gtk = {
     enable = true;

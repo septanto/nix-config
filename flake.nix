@@ -29,6 +29,8 @@
     {
       formatter.${system} = pkgs.nixfmt-tree;
 
+      packages.${system}.quiet-md = pkgs.callPackage ./pkgs/quiet-md.nix { };
+
       nixosConfigurations.nixos = nixpkgs.lib.nixosSystem {
         inherit system;
         specialArgs = { inherit inputs; };
