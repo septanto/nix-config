@@ -8,11 +8,11 @@
 
 let
   pname = "quiet-md";
-  version = "0.2.15";
+  version = "0.2.16";
 
   src = fetchurl {
     url = "https://github.com/s1dashu/quiet-md/releases/download/v${version}/quiet-md-${version}-x86_64.AppImage";
-    hash = "sha256-Lhem6oCnpTUcp5oDU8DlPFeOqrtQ/NL/eMBguyW7dGY=";
+    hash = "sha256-s/mfvydHa4mS1Ni9aRn8JA/k5WaIBaAdA9ly0hcrZvM=";
   };
 
   appimageContents = appimageTools.extract {

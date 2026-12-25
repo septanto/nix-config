@@ -194,7 +194,7 @@ later(function()
   })
 
   require('neogit').setup({
-    graph_style = 'kitty'
+    graph_style = 'unicode'
   })
 
   -- Debugging

@@ -80,8 +80,8 @@
   };
 
   home.packages = with pkgs; [
-    inputs.llm-agents.packages.${pkgs.stdenv.hostPlatform.system}.antigravity-cli
     bibata-cursors
+    bruno
     btop
     candy-icons
     clang
@@ -101,7 +101,6 @@
     opencode
     pi-coding-agent
     qimgv
-    (callPackage ./pkgs/quiet-md.nix { })
     ripgrep
     sqlit-tui
     tailscale
@@ -109,6 +108,10 @@
     wl-clipboard
     visidata
     yazi
+
+    inputs.llm-agents.packages.${pkgs.stdenv.hostPlatform.system}.antigravity-cli
+    inputs.llm-agents.packages.${pkgs.stdenv.hostPlatform.system}.antigravity-hub
+    (callPackage ./pkgs/quiet-md.nix { })
   ];
 
   xdg.mimeApps = {

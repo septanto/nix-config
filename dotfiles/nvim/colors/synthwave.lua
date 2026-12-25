@@ -1,0 +1,1 @@
+require('synthwave').setup('synthwave')

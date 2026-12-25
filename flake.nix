@@ -29,7 +29,10 @@
     {
       formatter.${system} = pkgs.nixfmt-tree;
 
-      packages.${system}.quiet-md = pkgs.callPackage ./pkgs/quiet-md.nix { };
+      packages.${system} = {
+        quiet-md = pkgs.callPackage ./pkgs/quiet-md.nix { };
+        flog-symbols = pkgs.callPackage ./pkgs/flog-symbols.nix { };
+      };
 
       nixosConfigurations.nixos = nixpkgs.lib.nixosSystem {
         inherit system;
