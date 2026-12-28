@@ -209,6 +209,7 @@
     builtins.elem (lib.getName pkg) [
       "antigravity-cli"
       "antigravity-hub"
+      "claude-code"
     ];
 
   # Some programs need SUID wrappers, can be configured further or are

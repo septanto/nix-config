@@ -111,6 +111,7 @@
 
     inputs.llm-agents.packages.${pkgs.stdenv.hostPlatform.system}.antigravity-cli
     inputs.llm-agents.packages.${pkgs.stdenv.hostPlatform.system}.antigravity-hub
+    inputs.llm-agents.packages.${pkgs.stdenv.hostPlatform.system}.claude-code
     (callPackage ./pkgs/quiet-md.nix { })
   ];
 

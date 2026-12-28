@@ -4,7 +4,7 @@ My personal NixOS configuration, managed as a single flake with Home Manager.
 It provisions a Wayland desktop built around [niri](https://github.com/YaLTeR/niri),
 with kitty, Neovim, noctalia, Herdr, and zsh.
 
-Agent harness includes Pi, Opencode, & Antigravity-cli.
+Agent harness includes Pi, Opencode, Antigravity-cli, & Claude Code.
 
 ## Overview
 
@@ -79,6 +79,12 @@ Update a single input:
 
 ```sh
 nix flake update home-manager
+```
+
+Update quiet-md (only if the latest release ships a Linux AppImage):
+
+```sh
+./scripts/update-quiet-md.sh
 ```
 
 Format Nix files:
