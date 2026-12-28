@@ -1,4 +1,9 @@
-{ pkgs, inputs, ... }:
+{
+  pkgs,
+  inputs,
+  lib,
+  ...
+}:
 
 {
   home.username = "septanto";
@@ -113,6 +118,7 @@
     inputs.llm-agents.packages.${pkgs.stdenv.hostPlatform.system}.antigravity-hub
     inputs.llm-agents.packages.${pkgs.stdenv.hostPlatform.system}.claude-code
     (callPackage ./pkgs/quiet-md.nix { })
+    (callPackage ./pkgs/figcraft.nix { })
   ];
 
   xdg.mimeApps = {
@@ -170,4 +176,19 @@
     source = ./dotfiles/noctalia;
     recursive = true;
   };
+
+  # The manual AppImage run installed its own desktop entry and icons under
+  # ~/.local/share, which would shadow the Nix-provided entry. Remove only that
+  # generated integration; ~/.config/FigCraft (settings, projects, recovery)
+  # is left untouched and is shared with the Nix package.
+  home.activation.removeLegacyFigcraftAppImageEntry = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+    legacy_desktop="$HOME/.local/share/applications/ai.storyteller.figcraft.desktop"
+    if [ -f "$legacy_desktop" ] && [ ! -L "$legacy_desktop" ] \
+      && grep -q 'figcraft.*\.AppImage' "$legacy_desktop"; then
+      rm -f "$legacy_desktop"
+      rm -f "$HOME"/.local/share/icons/hicolor/*/apps/ai.storyteller.figcraft.*
+      update-desktop-database "$HOME/.local/share/applications" >/dev/null 2>&1 || true
+      gtk-update-icon-cache -f -t "$HOME/.local/share/icons/hicolor" >/dev/null 2>&1 || true
+    fi
+  '';
 }

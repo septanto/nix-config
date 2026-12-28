@@ -81,10 +81,18 @@ Update a single input:
 nix flake update home-manager
 ```
 
-Update quiet-md (only if the latest release ships a Linux AppImage):
+Update all custom packages under `pkgs/` (each only if its latest release
+ships a Linux AppImage):
+
+```sh
+./scripts/update-pkgs.sh
+```
+
+Update a single package:
 
 ```sh
 ./scripts/update-quiet-md.sh
+./scripts/update-figcraft.sh
 ```
 
 Format Nix files:

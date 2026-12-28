@@ -31,6 +31,7 @@
 
       packages.${system} = {
         quiet-md = pkgs.callPackage ./pkgs/quiet-md.nix { };
+        figcraft = pkgs.callPackage ./pkgs/figcraft.nix { };
         flog-symbols = pkgs.callPackage ./pkgs/flog-symbols.nix { };
       };
 
