@@ -53,7 +53,7 @@ Agent harness includes Pi, Opencode, Antigravity-cli, & Claude Code.
 - bibata cursors, candy-icons
 - Assorted tools: `btop`, `fzf`, `ripgrep`, `yazi`, `jq`, `gh`, `nodejs`,
   `go`, `clang`/`clang-tools`/`lldb`, `nixd`, `opencode`, `pi-coding-agent`,
-  `visidata`, `qimgv`, `sqlit-tui`, `tree-sitter`, `nautilus`, …
+  `visidata`, `qimgv`, `sqlit-tui`, `tree-sitter`, `luciole`, …
 
 ## Usage
 

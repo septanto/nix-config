@@ -98,8 +98,8 @@
     herdr-core
     jq
     lldb
+    luciole
     lxappearance
-    nautilus
     neovim
     nodejs_latest
     nixd
